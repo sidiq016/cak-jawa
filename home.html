@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Authentic Class A</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-slideshow">
+        <!-- Ganti src dengan link gambar Anda nanti -->
+        <img src="assets/bg1-placeholder.jpg" alt="Background Image 1">
+        <img src="assets/bg2-placeholder.jpg" alt="Background Image 2">
+        <img src="assets/bg3-placeholder.jpg" alt="Background Image 3">
+    </div>
+
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <p id="motivational-quote">Memuat...</p>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <img src="assets/app-logo-placeholder.png" alt="Logo" class="logo">
+            <h1>Authentic Class A</h1>
+        </div>
+        <div class="hamburger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">
+            <h2 id="welcome-message">Selamat Datang!</h2>
+            <p class="tagline">PMH...Kahiji.....Ngahiji....Siksa....</p>
+            <p class="purpose">Website ini bertujuan sebagai sarana aspirasi dan informasi yang terkait tentang masa perkuliahan di kelas A.</p>
+        </section>
+
+        <nav class="icon-nav">
+            <button class="nav-icon" data-content="anggotaPengurus" title="Anggota Pengurus">👑</button>
+            <button class="nav-icon" data-content="pjMatkul" title="PJ Mata Kuliah">📞</button>
+            <button class="nav-icon" data-content="dosenMatkul" title="Dosen Mata Kuliah">🧑‍🏫</button>
+            <button class="nav-icon" data-content="jadwalMatkul" title="Jadwal Mata Kuliah">🗓️</button>
+            <button class="nav-icon" data-content="anggotaKelas" title="Anggota Kelas">👥</button>
+            <button class="nav-icon" data-content="kumpulanTugas" title="Kumpulan Tugas">📚</button>
+        </nav>
+
+        <div class="content-display">
+            <!-- Konten dari ikon yang dipilih akan ditampilkan di sini -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="developer-credit">
+            <img src="assets/dev-photo-placeholder.png" alt="Developer Photo">
+            <p>Developer by Firman.s</p>
+        </div>
+        <p>By Multimedia Jav's Studios</p>
+    </footer>
+
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-sidebar" title="Tutup Menu">&times;</button>
+        </div>
+        <div class="sidebar-content">
+            <!-- Konten sidebar akan dirender oleh JavaScript di sini -->
+        </div>
+        <div class="sidebar-footer">
+            <button id="logout-button">Keluar</button>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
+</body>
+</html>

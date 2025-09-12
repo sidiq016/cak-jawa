@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentic Class A - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div id="splash-screen">
+        <!-- Saya akan menggunakan placeholder. Ganti src dengan link gambar Anda nanti -->
+        <img src="assets/splash-logo-placeholder.png" alt="Logo" class="splash-logo">
+        <h1 class="splash-greeting">السلام عليكم</h1>
+        <p class="splash-sub-greeting">Ahlan Wa Sahlan</p>
+    </div>
+
+    <div id="login-container" class="hidden">
+        <div class="login-box">
+            <h2>Login Anggota</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Masuk</button>
+            </form>
+            <p id="login-error" class="error-message hidden">Username atau password salah.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
