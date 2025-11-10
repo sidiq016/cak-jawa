@@ -3,35 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Authentic Class A - Login</title>
+    <title>PMH Angkatan 2025 - E-Learning</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body class="login-page">
-    <div id="splash-screen">
-        <!-- Saya akan menggunakan placeholder. Ganti src dengan link gambar Anda nanti -->
-        <img src="assets/splash-logo-placeholder.png" alt="Logo" class="splash-logo">
-        <h1 class="splash-greeting">السلام عليكم</h1>
-        <p class="splash-sub-greeting">Ahlan Wa Sahlan</p>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <canvas id="welcomeCanvas"></canvas>
+        <div class="welcome-content">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/ZMqKpYL/logo-pmh.png" alt="PMH Logo" class="welcome-logo" onerror="this.style.display='none'">
+            </div>
+            <h1 class="arabic-greeting">السلام عليكم</h1>
+            <h2 class="welcome-text">Ahlan Wasahlan</h2>
+            <div class="welcome-subtitle">Selamat Datang di Portal E-Learning</div>
+            <div class="welcome-subtitle-2">Angkatan 2025 PMH</div>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="credit-bottom">By Multimedia Jav's Studios</div>
     </div>
 
-    <div id="login-container" class="hidden">
-        <div class="login-box">
-            <h2>Login Anggota</h2>
-            <form id="login-form">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <canvas id="loginCanvas"></canvas>
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <img src="https://i.ibb.co/ZMqKpYL/logo-pmh.png" alt="PMH Logo" class="login-logo" onerror="this.style.display='none'">
+                    <h2>Login Portal</h2>
+                    <p>Angkatan 2025 PMH</p>
+                </div>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Masukkan username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Masukkan password" required>
+                    </div>
+                    <div id="loginError" class="error-message"></div>
+                    <button type="submit" class="btn-login">Masuk</button>
+                </form>
+            </div>
+        </div>
+        <div class="credit-bottom">By Multimedia Jav's Studios</div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen">
+        <canvas id="loadingCanvas"></canvas>
+        <div class="loading-content">
+            <div class="spinner-3d"></div>
+            <h3 class="loading-title">Memuat...</h3>
+            <p class="motivational-quote"></p>
+        </div>
+        <div class="credit-bottom">By Multimedia Jav's Studios</div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen">
+        <video id="bgVideo" class="bg-video" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-blue-background-with-particles-5512-large.mp4" type="video/mp4">
+        </video>
+        <div class="slideshow-bg" id="slideshowBg"></div>
+        
+        <div class="hamburger-menu" id="hamburgerMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="side-menu" id="sideMenu">
+            <div class="side-menu-header">
+                <h3>Menu</h3>
+                <button class="close-menu" id="closeMenu">&times;</button>
+            </div>
+            <div class="side-menu-content">
+                <div class="menu-section">
+                    <h4>Developer</h4>
+                    <p>Jawa x Jav's Studios</p>
+                </div>
+                <div class="menu-section">
+                    <h4>Kontak Saran</h4>
+                    <p>Jawa: 0851-8457-1939</p>
+                    <p>Wahyu: 0895-0116-8362</p>
+                </div>
+                <button class="btn-logout" id="btnLogout">Keluar</button>
+            </div>
+        </div>
+
+        <div class="home-container">
+            <div class="home-header">
+                <img src="https://i.ibb.co/ZMqKpYL/logo-pmh.png" alt="PMH Logo" class="home-logo" onerror="this.style.display='none'">
+                <div class="home-title-group">
+                    <h1>Angkatan 2025 PMH</h1>
+                    <p class="tagline">PMH...Kahiji.....Ngahiji....Siksa....</p>
+                    <p class="purpose">Website ini bertujuan sebagai sarana aspirasi dan informasi yang terkait tentang masa perkuliahan dan organisasi di angkatan.</p>
+                </div>
+            </div>
+
+            <div class="user-info" id="userInfo">
+                <span id="userName"></span>
+                <span class="status-indicator online"></span>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item" data-page="oc">
+                    <div class="menu-icon">🏛️</div>
+                    <span>OC</span>
+                </div>
+                <div class="menu-item" data-page="presidium1">
+                    <div class="menu-icon">👑</div>
+                    <span>Presidium 1</span>
+                </div>
+                <div class="menu-item" data-page="presidium2">
+                    <div class="menu-icon">🎖️</div>
+                    <span>Presidium 2</span>
+                </div>
+                <div class="menu-item" data-page="presidium3">
+                    <div class="menu-icon">⭐</div>
+                    <span>Presidium 3</span>
+                </div>
+                <div class="menu-item" data-page="komisiA">
+                    <div class="menu-icon">📋</div>
+                    <span>Komisi A</span>
+                </div>
+                <div class="menu-item" data-page="komisiB">
+                    <div class="menu-icon">📊</div>
+                    <span>Komisi B</span>
+                </div>
+                <div class="menu-item" data-page="anggota">
+                    <div class="menu-icon">👥</div>
+                    <span>Anggota Keseluruhan</span>
+                </div>
+                <div class="menu-item" data-page="tugas">
+                    <div class="menu-icon">📁</div>
+                    <span>Kumpulan Tugas</span>
+                </div>
+            </div>
+
+            <div class="online-users" id="onlineUsers">
+                <h3>Status Anggota Online</h3>
+                <div class="online-list" id="onlineList"></div>
+            </div>
+        </div>
+        <div class="credit-bottom">By Multimedia Jav's Studios</div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="screen">
+        <video id="bgVideoAdmin" class="bg-video" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-blue-background-with-particles-5512-large.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hamburger-menu" id="hamburgerMenuAdmin">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="side-menu" id="sideMenuAdmin">
+            <div class="side-menu-header">
+                <h3>Menu Admin</h3>
+                <button class="close-menu" id="closeMenuAdmin">&times;</button>
+            </div>
+            <div class="side-menu-content">
+                <button class="btn-menu-item" id="btnBackHome">🏠 Kembali ke Home</button>
+                <button class="btn-menu-item" id="btnActivityLog">📊 Log Aktivitas</button>
+                <button class="btn-menu-item" id="btnUserManagement">👥 Manajemen User</button>
+                <div class="menu-section">
+                    <h4>Developer</h4>
+                    <p>Jawa x Jav's Studios</p>
+                </div>
+                <button class="btn-logout" id="btnLogoutAdmin">Keluar</button>
+            </div>
+        </div>
+
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>🔐 Admin Dashboard</h1>
+                <p>Monitoring & Management Panel</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Anggota</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-info">
+                        <h3 id="onlineCount">0</h3>
+                        <p>Online Sekarang</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3 id="todayLogins">0</h3>
+                        <p>Login Hari Ini</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>📊 Aktivitas Real-Time</h2>
+                <div class="activity-feed" id="activityFeed"></div>
+            </div>
+
+            <div class="admin-section">
+                <h2>👥 Daftar User Online/Offline</h2>
+                <div class="user-status-list" id="userStatusList"></div>
+            </div>
+
+            <div class="admin-section">
+                <h2>⚙️ Manajemen User</h2>
+                <div class="search-box">
+                    <input type="text" id="searchUser" placeholder="Cari user...">
+                </div>
+                <div class="user-management-list" id="userManagementList"></div>
+            </div>
+        </div>
+        <div class="credit-bottom">Developer by Jawa x Jav's Studios</div>
+    </div>
+
+    <!-- Content Pages -->
+    <div id="contentPage" class="screen">
+        <video id="bgVideoContent" class="bg-video" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-blue-background-with-particles-5512-large.mp4" type="video/mp4">
+        </video>
+        
+        <div class="content-container">
+            <button class="btn-back" id="btnBack">← Kembali</button>
+            <div id="pageContent"></div>
+        </div>
+        <div class="credit-bottom">By Multimedia Jav's Studios</div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit User</h2>
+                <button class="close-modal" id="closeEditModal">&times;</button>
+            </div>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
                 <div class="input-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" required>
+                    <label>Nama</label>
+                    <input type="text" id="editName" readonly>
                 </div>
                 <div class="input-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
+                    <label>Username</label>
+                    <input type="text" id="editUsername" required>
                 </div>
-                <button type="submit">Masuk</button>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="text" id="editPassword" required>
+                </div>
+                <div class="input-group">
+                    <label>Kelas</label>
+                    <input type="text" id="editClass" readonly>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelEdit">Batal</button>
+                    <button type="submit" class="btn-save">Simpan</button>
+                </div>
             </form>
-            <p id="login-error" class="error-message hidden">Username atau password salah.</p>
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
